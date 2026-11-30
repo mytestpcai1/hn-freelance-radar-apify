@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "HN Freelance Radar Output",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Freelance & Remote Opportunities",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
