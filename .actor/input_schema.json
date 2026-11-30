@@ -1,0 +1,40 @@
+{
+  "title": "HN Freelance & Remote Radar Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Skills, roles, or domain keywords to match across Hacker News hiring threads and job stories.",
+      "editor": "stringList",
+      "prefill": [
+        "python",
+        "automation",
+        "ai"
+      ],
+      "default": [
+        "python",
+        "automation",
+        "ai"
+      ]
+    },
+    "remoteOnly": {
+      "title": "Remote Only",
+      "type": "boolean",
+      "description": "When enabled, return only opportunities explicitly indicating remote, distributed, or work-from-anywhere availability.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of structured opportunities to return in the output dataset.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,72 @@
+{
+  "actorSpecification": 1,
+  "name": "hn-freelance-radar",
+  "title": "HN Freelance & Remote Radar",
+  "description": "Extracts structured remote, freelance, and contract opportunities with contact emails, URLs, and tech stacks from Hacker News (Who is hiring?, Freelancer? Seeking freelancer?, and jobstories).",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "fields": {},
+      "views": {
+        "overview": {
+          "title": "Freelance & Remote Opportunities",
+          "transformation": {
+            "fields": [
+              "title",
+              "author",
+              "email",
+              "remote",
+              "tech_stack",
+              "urls",
+              "hn_url",
+              "created_utc"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "title": {
+                "label": "Title",
+                "format": "text"
+              },
+              "author": {
+                "label": "Author",
+                "format": "text"
+              },
+              "email": {
+                "label": "Contact Email",
+                "format": "text"
+              },
+              "remote": {
+                "label": "Remote",
+                "format": "boolean"
+              },
+              "tech_stack": {
+                "label": "Tech Stack",
+                "format": "array"
+              },
+              "urls": {
+                "label": "URLs",
+                "format": "array"
+              },
+              "hn_url": {
+                "label": "HN Thread URL",
+                "format": "link"
+              },
+              "created_utc": {
+                "label": "Created (UTC)",
+                "format": "text"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
