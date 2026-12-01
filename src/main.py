@@ -234,6 +234,9 @@ def extract_tech_stack(text: str) -> list[str]:
 
 def detect_remote(text: str) -> bool:
     """Determine whether an opportunity supports remote work."""
+    text = re.sub(r"\bremote\s+sensing\b", "", text, flags=re.I)
+    if re.search(r"\bremote (?:work|working) (?:is )?not (?:available|allowed|supported|permitted)\b", text, re.I):
+        return False
     if _REMOTE_NEG_RE.search(text) and not _REMOTE_OVERRIDE_RE.search(text):
         return False
     return bool(_REMOTE_POS_RE.search(text))
